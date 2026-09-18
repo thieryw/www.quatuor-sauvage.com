@@ -684,6 +684,146 @@ h1 em, h2 em, h3 em, .accent {
   height: 100%;
   border: 0;
 }
+
+/* Masque de vidéo. L'affiche est un fichier local (/images/video-*.jpg) : rien
+   n'est demandé à YouTube tant que le visiteur n'a pas cliqué. Au clic,
+   main.js remplace ce bouton par l'iframe, lecture lancée.
+   Même traitement « clair-obscur » que le menu et le pied de page : photo
+   assombrie, lumière rasante en diagonale, grain fin par-dessus. */
+.video-facade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.9rem, 2.2vw, 1.75rem);
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  /* pas le gutter du site : le cadre est en 16/9, la hauteur y est comptée */
+  padding: clamp(0.75rem, 3vw, 2rem);
+  border: 0;
+  background-color: var(--night);
+  color: var(--night-ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+/* l'affiche */
+.video-facade img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.28) brightness(0.84) contrast(1.04);
+  transform: scale(1.015);
+  transition: transform 1.4s var(--ease), filter 0.6s var(--ease);
+}
+/* la lumière rasante + le voile qui garantit la lisibilité du bouton */
+.video-facade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      107deg,
+      rgba(255, 248, 236, 0)    0%,
+      rgba(255, 248, 236, 0.05) 24%,
+      rgba(255, 248, 236, 0.10) 34%,
+      rgba(255, 248, 236, 0.03) 46%,
+      rgba(255, 248, 236, 0)    62%),
+    /* une flaque d'ombre sous le cercle : sur une affiche claire (une salle
+       éclairée, une scène blanche), le filet et la légende restent lisibles
+       sans assombrir toute l'image */
+    radial-gradient(
+      circle at 50% 46%,
+      rgba(26, 25, 23, 0.40) 0%,
+      rgba(26, 25, 23, 0.18) 24%,
+      rgba(26, 25, 23, 0)    44%),
+    linear-gradient(
+      to top,
+      rgba(26, 25, 23, 0.58) 0%,
+      rgba(26, 25, 23, 0.24) 46%,
+      rgba(26, 25, 23, 0.38) 100%);
+  background-size: cover, cover, cover;
+  pointer-events: none;
+}
+/* le grain, à opacité réduite comme au pied de page */
+.video-facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain);
+  background-size: var(--grain-size) var(--grain-size);
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* le cercle de lecture : un filet d'un pixel, qui se remplit au survol */
+.video-facade-play {
+  display: grid;
+  place-items: center;
+  /* en pourcentage du cadre, pas de l'écran : le cercle garde la même place
+     sur la vidéo en tête d'affiche et sur les deux plus petites en dessous */
+  width: clamp(3.5rem, 12%, 6rem);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background-color: rgba(26, 25, 23, 0.14);
+  transition:
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease),
+    transform 0.6s var(--ease);
+}
+.video-facade-play svg {
+  width: 24%;
+  height: auto;
+  fill: currentColor;
+  /* décalage optique : un triangle centré géométriquement paraît trop à gauche */
+  margin-left: 9%;
+}
+.video-facade-label {
+  font-family: var(--body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--night-soft);
+  transition: color 0.4s var(--ease);
+}
+/* sur un écran étroit, le cadre 16/9 est bas : la ligne doit tenir sur un rang */
+@media (max-width: 30rem) {
+  .video-facade-label { font-size: 0.625rem; letter-spacing: 0.14em; }
+}
+
+.video-facade:hover img,
+.video-facade:focus-visible img {
+  transform: scale(1.055);
+  filter: grayscale(0.12) brightness(0.9) contrast(1.04);
+}
+.video-facade:hover .video-facade-play,
+.video-facade:focus-visible .video-facade-play {
+  background-color: var(--night-ink);
+  color: var(--night);
+  transform: scale(1.05);
+}
+.video-facade:hover .video-facade-label,
+.video-facade:focus-visible .video-facade-label { color: var(--night-ink); }
+/* le cadre rogne ce qui dépasse : le liseré de focus se pose à l'intérieur */
+.video-facade:focus-visible {
+  outline: 1px solid var(--night-ink);
+  outline-offset: -0.75rem;
+}
 .featured-caption {
   margin-top: clamp(1.25rem, 2.5vw, 2rem);
   display: grid;
@@ -846,6 +986,18 @@ h1 em, h2 em, h3 em, .accent {
 }
 @media (min-width: 62rem) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
 .video-grid figure { margin: 0; }
+/* La première vidéo est la tête d'affiche : elle tient toute la largeur, les
+   suivantes se rangent deux par deux. Avec un nombre impair de vidéos, la
+   grille reste ainsi pleine. */
+.video-grid figure:first-child { grid-column: 1 / -1; }
+/* même petite capitale espacée que les autres légendes du site */
+.video-grid figcaption {
+  margin-top: clamp(0.85rem, 1.6vw, 1.15rem);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
 /* --------------------------------------------------------------------------
    10. Visionneuse (lightbox)

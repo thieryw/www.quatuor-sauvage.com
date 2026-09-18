@@ -1,6 +1,7 @@
 /* Quatuor Sauvage — JS minimal, sans dépendance.
    1. Menu plein écran   2. État de la barre de navigation
-   3. Apparition au défilement   4. Visionneuse d'images     */
+   3. Apparition au défilement   4. Visionneuse d'images
+   5. Masque des vidéos                                      */
 (function () {
   'use strict';
 
@@ -148,4 +149,28 @@
     var cap = fig ? fig.querySelector('figcaption') : null;
     if (lbCap) lbCap.textContent = cap ? cap.textContent : '';
   }
+
+  /* --------------------------------------------------- 5. Masque des vidéos */
+  /* Tant que le visiteur n'a pas cliqué, la page n'affiche qu'une image locale :
+     aucune requête n'est envoyée à YouTube. Le clic remplace le bouton par
+     l'iframe, lecture lancée. */
+  var facades = document.querySelectorAll('.video-facade');
+  Array.prototype.forEach.call(facades, function (facade) {
+    facade.addEventListener('click', function () {
+      var id = facade.getAttribute('data-video');
+      var parent = facade.parentNode;
+      if (!id || !parent) return;
+
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(id) + '?rel=0&autoplay=1';
+      frame.title = facade.getAttribute('data-title') || '';
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.setAttribute('allowfullscreen', '');
+
+      parent.replaceChild(frame, facade);
+      frame.focus();
+    });
+  });
 })();

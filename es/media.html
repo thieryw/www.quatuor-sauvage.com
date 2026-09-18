@@ -151,26 +151,59 @@
   <section class="section wrap">
     <div class="editorial reveal">
       <span class="eyebrow">Vídeos</span>
+      <!-- ▸▸ AJOUTER UNE VIDÉO : recopier un <figure>, puis changer data-video
+           (l'identifiant qui suit « v= » dans l'adresse YouTube), l'affiche et
+           la légende. La première vidéo tient toute la largeur ; les suivantes
+           se rangent deux par deux.
+           Les affiches sont des fichiers locaux : rien n'est demandé à YouTube
+           tant que le visiteur n'a pas cliqué. Au clic, js/main.js pose
+           l'iframe. Pour récupérer l'affiche d'une vidéo, enregistrer
+           https://i.ytimg.com/vi/IDENTIFIANT/maxresdefault.jpg dans /images/. -->
       <div class="video-grid">
         <figure>
           <div class="featured-frame">
-            <!-- ▸▸ REMPLACER : identifiant de la vidéo -->
-            <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0"
-              title="Quatuor Sauvage: teaser"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <button class="video-facade" type="button"
+                    data-video="OIJSLrJSZjU"
+                    data-title="Les Inouïes, tráiler del Quatuor Sauvage"
+                    aria-label="Reproducir el vídeo: Les Inouïes, tráiler del Quatuor Sauvage">
+              <img src="../images/video-teaser.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="video-facade-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.5 5.2 18.8 12 8.5 18.8z"/></svg>
+              </span>
+              <span class="video-facade-label" aria-hidden="true">Ver el tráiler</span>
+            </button>
           </div>
-          <figcaption>Teaser: el programa dedicado a las compositoras</figcaption>
+          <figcaption>Les Inouïes, tráiler</figcaption>
         </figure>
         <figure>
           <div class="featured-frame">
-            <!-- ▸▸ REMPLACER : identifiant de la vidéo (ou supprimer ce bloc) -->
-            <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID_2?rel=0"
-              title="Quatuor Sauvage: extracto de concierto"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <button class="video-facade" type="button"
+                    data-video="8gOqLyiIDBU"
+                    data-title="Quatuor Sauvage, Germaine Tailleferre"
+                    aria-label="Reproducir el vídeo: Quatuor Sauvage, Germaine Tailleferre">
+              <img src="../images/video-tailleferre.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="video-facade-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.5 5.2 18.8 12 8.5 18.8z"/></svg>
+              </span>
+              <span class="video-facade-label" aria-hidden="true">Ver</span>
+            </button>
           </div>
-          <figcaption>▸▸ Título del extracto, lugar, año</figcaption>
+          <figcaption>Germaine Tailleferre</figcaption>
+        </figure>
+        <figure>
+          <div class="featured-frame">
+            <button class="video-facade" type="button"
+                    data-video="uahH84LmS_w"
+                    data-title="Final del concurso Léopold Bellan 2025, Quatuor Sauvage"
+                    aria-label="Reproducir el vídeo: final del concurso Léopold Bellan 2025, Quatuor Sauvage">
+              <img src="../images/video-bellan.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="video-facade-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.5 5.2 18.8 12 8.5 18.8z"/></svg>
+              </span>
+              <span class="video-facade-label" aria-hidden="true">Ver</span>
+            </button>
+          </div>
+          <figcaption>Final del concurso Léopold Bellan, 2025</figcaption>
         </figure>
       </div>
     </div>

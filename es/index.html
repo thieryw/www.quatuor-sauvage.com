@@ -101,14 +101,20 @@
       <span class="eyebrow">En cartel</span>
       <div>
         <div class="featured-frame">
-          <!-- ▸▸ REMPLACER : identifiant de la vidéo dans l'URL ci-dessous -->
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0"
-            title="Quatuor Sauvage: teaser"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            loading="lazy"></iframe>
+          <!-- ▸▸ REMPLACER : data-video (identifiant de la vidéo) et l'affiche
+               /images/video-teaser.jpg, qui doit rester en 16/9.
+               L'affiche est locale : rien n'est demandé à YouTube tant que le
+               visiteur n'a pas cliqué. Au clic, js/main.js pose l'iframe. -->
+          <button class="video-facade" type="button"
+                  data-video="OIJSLrJSZjU"
+                  data-title="Les Inouïes, tráiler del Quatuor Sauvage"
+                  aria-label="Reproducir el vídeo: Les Inouïes, tráiler del Quatuor Sauvage">
+            <img src="../images/video-teaser.jpg" alt="" width="1280" height="720" loading="lazy">
+            <span class="video-facade-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.5 5.2 18.8 12 8.5 18.8z"/></svg>
+            </span>
+            <span class="video-facade-label" aria-hidden="true">Ver el tráiler</span>
+          </button>
         </div>
         <div class="featured-caption">
           <!-- ▸▸ REMPLACER : phrase de présentation de la vidéo -->

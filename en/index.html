@@ -96,14 +96,20 @@
       <span class="eyebrow">Featured</span>
       <div>
         <div class="featured-frame">
-          <!-- ▸▸ REPLACE: the video ID in the URL below -->
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0"
-            title="Quatuor Sauvage: teaser"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            loading="lazy"></iframe>
+          <!-- ▸▸ REPLACE: data-video (the video ID) and the poster
+               /images/video-teaser.jpg, which must stay 16/9.
+               The poster is local: nothing is requested from YouTube until the
+               visitor clicks. On click, js/main.js inserts the iframe. -->
+          <button class="video-facade" type="button"
+                  data-video="OIJSLrJSZjU"
+                  data-title="Les Inouïes, a Quatuor Sauvage trailer"
+                  aria-label="Play the video: Les Inouïes, a Quatuor Sauvage trailer">
+            <img src="../images/video-teaser.jpg" alt="" width="1280" height="720" loading="lazy">
+            <span class="video-facade-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.5 5.2 18.8 12 8.5 18.8z"/></svg>
+            </span>
+            <span class="video-facade-label" aria-hidden="true">Watch the trailer</span>
+          </button>
         </div>
         <div class="featured-caption">
           <!-- ▸▸ REPLACE: framing sentence for the video -->

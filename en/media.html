@@ -150,26 +150,58 @@
   <section class="section wrap">
     <div class="editorial reveal">
       <span class="eyebrow">Video</span>
+      <!-- ▸▸ TO ADD A VIDEO: copy a <figure>, then change data-video (the ID
+           after “v=” in the YouTube address), the poster and the caption.
+           The first video runs full width; the rest sit two by two.
+           Posters are local files: nothing is requested from YouTube until the
+           visitor clicks. On click, js/main.js inserts the iframe. To get a
+           poster, save https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg
+           into /images/. -->
       <div class="video-grid">
         <figure>
           <div class="featured-frame">
-            <!-- ▸▸ REPLACE: video ID -->
-            <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0"
-              title="Quatuor Sauvage: teaser"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <button class="video-facade" type="button"
+                    data-video="OIJSLrJSZjU"
+                    data-title="Les Inouïes, a Quatuor Sauvage trailer"
+                    aria-label="Play the video: Les Inouïes, a Quatuor Sauvage trailer">
+              <img src="../images/video-teaser.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="video-facade-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.5 5.2 18.8 12 8.5 18.8z"/></svg>
+              </span>
+              <span class="video-facade-label" aria-hidden="true">Watch the trailer</span>
+            </button>
           </div>
-          <figcaption>Teaser: the women composers programme</figcaption>
+          <figcaption>Les Inouïes, trailer</figcaption>
         </figure>
         <figure>
           <div class="featured-frame">
-            <!-- ▸▸ REPLACE: video ID (or delete this block) -->
-            <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID_2?rel=0"
-              title="Quatuor Sauvage: concert excerpt"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <button class="video-facade" type="button"
+                    data-video="8gOqLyiIDBU"
+                    data-title="Quatuor Sauvage, Germaine Tailleferre"
+                    aria-label="Play the video: Quatuor Sauvage, Germaine Tailleferre">
+              <img src="../images/video-tailleferre.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="video-facade-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.5 5.2 18.8 12 8.5 18.8z"/></svg>
+              </span>
+              <span class="video-facade-label" aria-hidden="true">Watch</span>
+            </button>
           </div>
-          <figcaption>▸▸ Title of the excerpt, venue, year</figcaption>
+          <figcaption>Germaine Tailleferre</figcaption>
+        </figure>
+        <figure>
+          <div class="featured-frame">
+            <button class="video-facade" type="button"
+                    data-video="uahH84LmS_w"
+                    data-title="Concours Léopold Bellan 2025 final, Quatuor Sauvage"
+                    aria-label="Play the video: Concours Léopold Bellan 2025 final, Quatuor Sauvage">
+              <img src="../images/video-bellan.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="video-facade-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.5 5.2 18.8 12 8.5 18.8z"/></svg>
+              </span>
+              <span class="video-facade-label" aria-hidden="true">Watch</span>
+            </button>
+          </div>
+          <figcaption>Concours Léopold Bellan final, 2025</figcaption>
         </figure>
       </div>
     </div>
