@@ -8,13 +8,14 @@ le site fonctionne donc aussi bien sous un sous-dossier de projet
 ```
 /                     français (racine)
   index.html          accueil : héros, à l'affiche, ensemble + 4 bios, aperçu médias
+  repertoire.html     répertoire, classé par famille de programme
   media.html          photos (visionneuse) + vidéos
   contact.html        coordonnées
   mentions-legales.html
 /en/                  anglais (mêmes pages)
-  index.html  media.html  contact.html  legal-notice.html
+  index.html  repertoire.html  media.html  contact.html  legal-notice.html
 /es/                  espagnol (mêmes pages)
-  index.html  media.html  contact.html  aviso-legal.html
+  index.html  repertorio.html  media.html  contact.html  aviso-legal.html
 /css/style.css        toute la mise en forme
 /js/main.js           menu plein écran, barre de nav, apparitions, visionneuse
 /fonts/               polices auto-hébergées (.woff2) — ne pas renommer

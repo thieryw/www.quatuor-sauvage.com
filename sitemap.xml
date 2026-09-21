@@ -12,6 +12,12 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.quatuorsauvage.com/es/"/>
   </url>
   <url>
+    <loc>https://www.quatuorsauvage.com/repertoire.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quatuorsauvage.com/repertoire.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quatuorsauvage.com/en/repertoire.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quatuorsauvage.com/es/repertorio.html"/>
+  </url>
+  <url>
     <loc>https://www.quatuorsauvage.com/media.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.quatuorsauvage.com/media.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quatuorsauvage.com/en/media.html"/>
@@ -24,9 +30,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.quatuorsauvage.com/es/contact.html"/>
   </url>
   <url><loc>https://www.quatuorsauvage.com/en/</loc></url>
+  <url><loc>https://www.quatuorsauvage.com/en/repertoire.html</loc></url>
   <url><loc>https://www.quatuorsauvage.com/en/media.html</loc></url>
   <url><loc>https://www.quatuorsauvage.com/en/contact.html</loc></url>
   <url><loc>https://www.quatuorsauvage.com/es/</loc></url>
+  <url><loc>https://www.quatuorsauvage.com/es/repertorio.html</loc></url>
   <url><loc>https://www.quatuorsauvage.com/es/media.html</loc></url>
   <url><loc>https://www.quatuorsauvage.com/es/contact.html</loc></url>
 </urlset>
